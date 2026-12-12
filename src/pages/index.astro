@@ -75,7 +75,7 @@ const series = SERIES.map((s) => {
   const span = dates[0] === dates[dates.length - 1] ? dates[0] : `${dates[0]} → ${dates[dates.length - 1]}`
   const style = seriesMeta[s.id] ?? { mat: layerColor(s.layer), dark: false, captionA: 'SERIES', captionB: 'TRACK' }
   return { ...s, posts, span, ...style }
-})
+}).filter((s) => s.posts.length > 0)
 ---
 
 <PageLayout meta={{ title: '首页' }}>
@@ -224,7 +224,7 @@ const series = SERIES.map((s) => {
     <section>
       <div class='sec-head'>
         <h2 class='sec-title'>Series<span class='zh'>专题连载</span></h2>
-        <span class='sec-note mono'>按顺序读的成组文章 · 4 SERIES</span>
+        <span class='sec-note mono'>按顺序读的成组文章 · {series.length} SERIES</span>
       </div>
       <div class='series-grid'>
         {
