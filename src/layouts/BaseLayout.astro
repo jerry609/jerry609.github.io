@@ -19,11 +19,14 @@ interface Props {
   meta: SiteMeta
   /** Kept for compatibility with older callers; no longer rendered. */
   highlightColor?: string
+  /** Narrow single-column alignment for the Zero-Decoration homepage. */
+  narrow?: boolean
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   highlightColor: _highlightColor,
+  narrow = false,
   ...props
 } = Astro.props
 ---
@@ -35,7 +38,7 @@ const {
   </head>
 
   <body class='bg-background text-foreground' {...props}>
-    <div class='site-shell'>
+    <div class:list={['site-shell', narrow && 'site-narrow']}>
       <SiteHeader />
       <div class='site-wrap site-main'>
         <slot />
@@ -58,6 +61,9 @@ const {
     margin-inline: auto;
     padding-left: max(1rem, env(safe-area-inset-left, 0px));
     padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  .site-narrow .site-wrap {
+    max-width: 46rem;
   }
   @media (min-width: 640px) {
     .site-wrap {

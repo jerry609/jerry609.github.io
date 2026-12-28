@@ -1,0 +1,20 @@
+---
+/**
+ * Unlisted archive route for the 3D AI Accelerator Teardown Bench.
+ * Excluded from search engines via robots.txt (`Disallow: /lab/`).
+ */
+import PageLayout from '@/layouts/BaseLayout.astro'
+import TeardownBench from '@/components/home/TeardownBench.astro'
+---
+
+<PageLayout meta={{ title: 'Teardown Lab', description: '可拆解 GPU / NPU AI 加速器 3D 交互实验' }}>
+  <div class='lab-wrap'>
+    <TeardownBench />
+  </div>
+</PageLayout>
+
+<style>
+  .lab-wrap {
+    padding-top: 1rem;
+  }
+</style>

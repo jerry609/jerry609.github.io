@@ -1,51 +1,52 @@
 /*
- * jerry609 theme v3: Swiss Warm Paper × Matte Obsidian × Six-Layer Spot Inks
- * Inspired by Ayush Soni (@ayushsoni_io) flat print-craft & elvarofficial/teardown studio aesthetics.
+ * jerry609 theme v4: Zero-Decoration Archival Paper × Restrained Scarf Accent
+ * Clean warm-neutral paper surface, hairline rules, and a single muted accent.
+ * Legacy --c-l1..--c-l6 tokens are preserved for technical article figures.
  */
 
 /* Theme (HSL triplets, consumed by UnoCSS as hsl(var(--x) / alpha)) */
 :root {
-  /* Background: warm archival stone paper (#F2F2F0) */
-  --background: 60 8% 94.9%; /* #f2f2f0 */
+  /* Background: calm archival paper (#fafaf8) */
+  --background: 60 14% 98%; /* #fafaf8 */
   --card: 0 0% 100%; /* #ffffff */
-  --muted: 60 7% 91.5%; /* #eaeae6 */
-  --band: 60 9% 93%; /* #efefe9 */
+  --muted: 48 14% 94.5%; /* #f3f2ee */
+  --band: 48 14% 95.5%; /* #f6f5f1 */
   /* Lines */
-  --s1: 60 5% 81.5%; /* #d1d1cf */
-  --s2: 60 4% 68%; /* #b0b0ac */
+  --s1: 48 12% 88%; /* #e5e3dc */
+  --s2: 48 10% 79%; /* #cfcdc4 */
   /* Labels */
   --foreground: 60 3% 9%; /* #171716 */
-  --muted-foreground: 60 2% 31%; /* #50504e */
-  --faint: 0 0% 42.7%; /* #6d6d6d */
-  /* Primary Accent: Signal Orange (#FA6D01) */
-  --scarf: 26 99% 49%; /* #fa6d01 */
-  --primary: 24 96% 42%; /* #d15504 >=4.5:1 on light */
+  --muted-foreground: 45 4% 31%; /* #52514d */
+  --faint: 45 4% 46%; /* #787670 */
+  /* Single Restrained Accent: Muted Scarf Terracotta */
+  --scarf: 21 67% 45%; /* #c25724 */
+  --primary: 20 78% 39%; /* #b04a16 >=4.5:1 on light */
   --primary-foreground: 0 0% 100%;
   /* Status */
-  --positive: 146 79% 31%; /* #108d47 */
-  --warning: 45 100% 34%;
-  --negative: 4 72% 48%;
-  --info: 226 100% 58%; /* #2b5cff */
+  --positive: 148 55% 31%;
+  --warning: 40 90% 34%;
+  --negative: 4 64% 46%;
+  --info: 220 68% 40%;
   /* Data marks */
-  --mark: 60 3% 9%;
+  --mark: 60 3% 22%;
 
-  /* Named design-system hex tokens */
-  --paper: #f2f2f0;
+  /* Compatibility tokens (used by technical blog diagrams & lab pages) */
+  --paper: #fafaf8;
   --cream: #f4f3e6;
   --cream-stripe: #e3e1d4;
   --obsidian: #1d1d1d;
   --obsidian-deep: #141413;
   --obsidian-gutter: #020100;
-  --ink-hard: #171716;
+  --ink-hard: #d8d6ce;
 
-  /* 6-Layer Agent × Infra Spot-Print Inks */
-  --c-l6: #fa6d01;
-  --c-l5: #2b5cff;
-  --c-l4: #de99fe;
-  --c-l3: #f8e600;
-  --c-l3-ui: #cfaf00;
-  --c-l2: #00cd6e;
-  --c-l1: #108d47;
+  /* 6-Layer diagram tokens (compatibility for technical figures) */
+  --c-l6: #b04a16;
+  --c-l5: #2554a3;
+  --c-l4: #7b4ca0;
+  --c-l3: #a87c00;
+  --c-l3-ui: #a87c00;
+  --c-l2: #1f7a4d;
+  --c-l1: #166534;
 
   /* Theme compatibility */
   --card-foreground: var(--foreground);
@@ -64,7 +65,7 @@
   --hair: 1px;
   --radius: 2px;
   --radius-box: 4px;
-  --shadow-float: 0 24px 48px rgb(0 0 0 / 0.08), 0 4px 10px rgb(0 0 0 / 0.04);
+  --shadow-float: 0 12px 32px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.03);
 
   --font-pixel: 'Pixelify Sans Variable', 'Pixelify Sans', ui-monospace, monospace;
   --font-display: 'Geist Variable', 'Geist', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', system-ui, sans-serif;
@@ -74,26 +75,32 @@
     Consolas, monospace;
 }
 .dark {
-  --background: 60 3% 8.6%; /* #161615 matte obsidian */
-  --card: 60 3% 12.2%; /* #20201e */
-  --muted: 60 3% 10.5%; /* #1b1b1a */
-  --band: 60 3% 10.8%;
-  --s1: 60 2% 20.5%; /* #353533 */
-  --s2: 60 2% 29%; /* #4b4b48 */
-  --foreground: 60 4% 94%; /* #f0f0ef */
-  --muted-foreground: 60 2% 64%; /* #a3a3a0 */
-  --faint: 60 2% 49%; /* #7d7d7a */
-  --scarf: 26 99% 54%; /* #fe7a16 */
-  --primary: 26 99% 60%; /* #ff8e38 */
-  --primary-foreground: 60 3% 8.6%;
-  --positive: 152 100% 42%; /* #00cd6e */
-  --warning: 54 100% 50%; /* #f8e600 */
-  --negative: 5 84% 68%;
-  --info: 226 100% 68%;
-  --mark: 60 4% 90%;
-  --ink-hard: #e5e5e2;
-  --c-l3-ui: #f8e600;
-  --shadow-float: 0 24px 48px rgb(0 0 0 / 0.5), 0 4px 8px rgb(0 0 0 / 0.4);
+  --background: 220 10% 7.2%; /* #111214 */
+  --card: 216 10% 10%; /* #17191c */
+  --muted: 214 11% 12%; /* #1b1e22 */
+  --band: 214 11% 11%;
+  --s1: 218 12% 17%; /* #252930 */
+  --s2: 218 12% 25%; /* #373d47 */
+  --foreground: 216 12% 91.5%; /* #e8eaed */
+  --muted-foreground: 218 8% 64%; /* #9ba1ab */
+  --faint: 215 7% 49%; /* #747b85 */
+  --scarf: 23 76% 61%; /* #e58850 */
+  --primary: 23 76% 64%; /* #e99662 */
+  --primary-foreground: 220 10% 7.2%;
+  --positive: 152 60% 48%;
+  --warning: 45 80% 56%;
+  --negative: 5 76% 66%;
+  --info: 220 84% 72%;
+  --mark: 216 12% 82%;
+  --ink-hard: #2d323b;
+  --c-l6: #e58850;
+  --c-l5: #7aa2f7;
+  --c-l4: #c49bf2;
+  --c-l3: #e0b84c;
+  --c-l3-ui: #e0b84c;
+  --c-l2: #58c08a;
+  --c-l1: #4ade80;
+  --shadow-float: 0 18px 36px rgb(0 0 0 / 0.45), 0 4px 8px rgb(0 0 0 / 0.35);
 }
 /* Hairlines on high-density screens: thinner but one step darker so they stay visible */
 @media (min-resolution: 2dppx) {

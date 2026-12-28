@@ -1,165 +1,76 @@
 ---
-import PixelMouse from '@/components/brand/PixelMouse.astro'
-
 const year = new Date().getFullYear()
 
-const groups = [
-  {
-    title: '写作',
-    links: [
-      { title: '全部文章', link: '/blog' },
-      { title: '归档', link: '/archives' },
-      { title: '标签', link: '/tags' },
-      { title: '数学笔记', link: '/math-notes' }
-    ]
-  },
-  {
-    title: '其他角落',
-    links: [
-      { title: '碎碎念', link: '/murmurs' },
-      { title: '照片', link: '/photos' },
-      { title: '友链', link: '/links' },
-      { title: '算法训练', link: '/roadmap' }
-    ]
-  },
-  {
-    title: '找到我',
-    links: [
-      { title: 'GitHub', link: 'https://github.com/jerry609' },
-      { title: 'RSS', link: '/rss.xml' }
-    ]
-  }
+const links = [
+  { title: '全部文章', link: '/blog' },
+  { title: '归档', link: '/archives' },
+  { title: '标签', link: '/tags' },
+  { title: '友链', link: '/links' },
+  { title: 'GitHub', link: 'https://github.com/jerry609' },
+  { title: 'RSS', link: '/rss.xml' }
 ]
 ---
 
 <footer class='site-footer'>
   <div class='site-wrap footer-inner'>
-    <div class='footer-id'>
-      <a class='footer-brand' href='/'>
-        <PixelMouse variant='sleeping' px={2} label='' />
-        <span>jerry609</span>
-      </a>
-      <p>Agent × Infra 全栈研究笔记。</p>
-      <p class='motto'>如其所是</p>
-    </div>
-    {
-      groups.map((g) => (
-        <div class='footer-group'>
-          <h2 class='mono'>{g.title}</h2>
-          <ul>
-            {g.links.map((l) => (
-              <li>
-                <a
-                  href={l.link}
-                  {...(l.link.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-                >
-                  {l.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </div>
-  <div class='site-wrap footer-base mono'>
-    <span>© {year} Jerry Zhang · Built with Astro</span>
-    <span>
-      Craft inspired by
-      <a href='https://x.com/ayushsoni_io' target='_blank' rel='noopener'>@ayushsoni_io</a>
-      &amp;
-      <a href='https://github.com/elvarofficial/teardown' target='_blank' rel='noopener'>teardown</a>
-    </span>
+    <p class='footer-copy mono'>
+      <span>© {year} Jerry Zhang</span>
+      <span class='sep' aria-hidden='true'>·</span>
+      <span class='motto'>如其所是</span>
+    </p>
+    <nav class='footer-links mono' aria-label='页脚导航'>
+      {
+        links.map((l) => (
+          <a
+            href={l.link}
+            {...(l.link.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {l.title}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: 5rem;
-    background: #1d1d1d;
-    color: #f0f0ef;
-    border-top: 5px solid var(--c-l6, #fa6d01);
+    margin-top: 4rem;
+    border-top: var(--hair) solid hsl(var(--border));
   }
   .footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
-    gap: 2rem;
-    padding-block: 2.75rem 2.25rem;
-  }
-  .footer-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 1rem;
-    text-decoration: none;
-    color: #ffffff;
-  }
-  .footer-id p {
-    margin: 0.6rem 0 0;
-    color: #a3a3a0;
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-  .footer-id .motto {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    color: var(--c-l6, #fa6d01);
-  }
-  .footer-group h2 {
-    margin: 0 0 0.75rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    font-weight: 500;
-    color: #7c7c78;
-  }
-  .footer-group ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.45rem;
-  }
-  .footer-group a {
-    text-decoration: none;
-    color: #a3a3a0;
-    font-size: 0.88rem;
-  }
-  .footer-group a:hover {
-    color: #ffffff;
-  }
-  .footer-base {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding-block: 1rem 2rem;
-    border-top: 1px solid #30302e;
-    font-size: 0.72rem;
-    color: #7c7c78;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.75rem 2.25rem;
   }
-  .footer-base a {
-    color: #b4b4b0;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .footer-copy {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: hsl(var(--faint));
   }
-  .footer-base a:hover {
-    color: #ffffff;
+  .sep {
+    opacity: 0.5;
   }
-  @media (max-width: 760px) {
-    .footer-inner {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .footer-id {
-      grid-column: 1 / -1;
-    }
+  .motto {
+    color: hsl(var(--muted-foreground));
   }
-  @media (max-width: 460px) {
-    .footer-inner {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+    font-size: 0.75rem;
+  }
+  .footer-links a {
+    color: hsl(var(--faint));
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: hsl(var(--foreground));
   }
 </style>
