@@ -5,7 +5,7 @@ import { getBlogCollection } from 'astro-pure/server'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Publications from '@/components/home/Publications.astro'
 import WritingIndex from '@/components/home/WritingIndex.astro'
-import { PROJECTS, SERIES } from '@/data/stack'
+import { SERIES } from '@/data/stack'
 
 const allPosts = (await getBlogCollection('blog')) as CollectionEntry<'blog'>[]
 const byDate = [...allPosts].sort(
@@ -17,13 +17,6 @@ const series = SERIES.map((s) => {
   const posts = s.slugs.map((x) => bySlug[x]).filter(Boolean)
   return { ...s, posts }
 }).filter((s) => s.posts.length > 0)
-
-const projectMeta = (p: (typeof PROJECTS)[number]) => {
-  const parts = [...p.stack]
-  if (p.stars) parts.push(`${p.stars}★`)
-  else if (p.note) parts.push(p.note)
-  return parts.join(' · ')
-}
 ---
 
 <PageLayout meta={{ title: '首页' }} narrow>
@@ -45,30 +38,6 @@ const projectMeta = (p: (typeof PROJECTS)[number]) => {
     </section>
 
     <Publications />
-
-    <section class='block'>
-      <h2 class='mono heading'>Projects</h2>
-      <ul class='plain-list'>
-        {
-          PROJECTS.map((p) => {
-            const ext = p.href.startsWith('http')
-            return (
-              <li>
-                <a
-                  class='item-title'
-                  href={p.href}
-                  {...(ext ? { target: '_blank', rel: 'noopener' } : {})}
-                >
-                  {p.name}
-                </a>
-                <span class='mono item-meta'>({projectMeta(p)})</span>
-                <span class='item-desc'> — {p.summary}</span>
-              </li>
-            )
-          })
-        }
-      </ul>
-    </section>
 
     <section class='block'>
       <h2 class='mono heading'>Series</h2>
